@@ -1,0 +1,8 @@
+# Pyannote Diarization Service — Python dependencies
+# NOTE: We install PyTorch CPU-only via --extra-index-url in the Dockerfile
+#       to avoid pulling in the massive CUDA wheel.
+
+pyannote.audio>=3.1,<4.0
+fastapi>=0.104,<1.0
+uvicorn[standard]>=0.24,<1.0
+python-multipart>=0.0.6

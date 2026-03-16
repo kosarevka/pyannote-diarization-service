@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  diarization:
+    build: .
+    container_name: pyannote-diarization-service
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+    volumes:
+      # Cache model weights across container restarts
+      - huggingface-cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  huggingface-cache:
